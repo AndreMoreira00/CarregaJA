@@ -1,6 +1,6 @@
 # Guia de Implementação
 
-**Versão 1.6**
+**Versão 1.7**
 
 **CARREGAJA - Sistema de Controle e Rateio de Recarga de Veículos Elétricos em Condomínio**
 
@@ -15,6 +15,7 @@
 | 03/11/2026 | 1.4 | Bean e cliente REST no formato do modelo de LP2, sem `BeanBase` e sem `ApiClient` (seção 5.2), e rotas sem registro de log (seção 5.1). | Henrique de Almeida Marangoni Inacio |
 | 17/11/2026 | 1.5 | Telas em HTML, CSS e JavaScript simples dentro da API, no lugar do JSF (seções 2, 3, 4, 5.2, 6 e 7). Pacotes por caso de uso dentro de cada camada (seção 3). Segurança por rota e resultado dos testes (277). | Henrique de Almeida Marangoni Inacio |
 | 23/11/2026 | 1.6 | Referências aos demais documentos atualizadas (Documento de Arquitetura v1.5, História de Usuário v4.5). Sem mudança nas orientações. | Henrique de Almeida Marangoni Inacio |
+| 28/11/2026 | 1.7 | Referências atualizadas (Documento de Arquitetura v1.7, História de Usuário v4.6) e resultado dos testes na v-4.0.0 (seção 6). Sem mudança nas orientações. | Henrique de Almeida Marangoni Inacio |
 
 ## 1. Introdução
 
@@ -31,9 +32,9 @@ segue o leiaute do template do Visão.
 
 | Documento | Origem |
 |---|---|
-| CARREGAJA - Documento de Arquitetura (v1.5) | 2.Analise e Design/ |
+| CARREGAJA - Documento de Arquitetura (v1.7) | 2.Analise e Design/ |
 | CARREGAJA - Modelos de Análise e Design | 2.Analise e Design/ |
-| CARREGAJA - História de Usuário (v4.5) | 1.Requisitos/Casos de Uso/ |
+| CARREGAJA - História de Usuário (v4.6) | 1.Requisitos/Casos de Uso/ |
 | README do código fonte (como rodar) | 3.Implementacao/CarregaJA_Implementacao/ |
 | Exercícios de API de Linguagem de Programação 2 | Disciplina integrada (RE-02) |
 
@@ -190,7 +191,7 @@ todos os testes de unidade passando, porque a leitura dos perfis abria a foto do
 da vaga. A correção foi `READ_COMMITTED` em `SessaoRecargaService.iniciar`. Por isso, o que a coleção e os
 testes de unidade não mostram se confere com o MySQL e a API no ar.
 
-**Resultado em 17/11/2026** (`mvn test` em `carregaja-api`, com os 12 casos de uso): **277 testes, 0 falhas,
+**Resultado em 28/11/2026, na v-4.0.0** (`mvn test` em `carregaja-api`, com os 12 casos de uso): **287 testes, 0 falhas,
 0 erros.**
 
 **De ponta a ponta, com MySQL, API e telas:** a coleção do Postman (`carregaja-api/CarregaJA.postman_collection.json`,

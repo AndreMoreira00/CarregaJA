@@ -1,6 +1,6 @@
 # Documento de Requisitos
 
-**Versão 1.5**
+**Versão 1.6**
 
 **CARREGAJA - Sistema de Controle e Rateio de Recarga de Veículos Elétricos em Condomínio**
 
@@ -14,6 +14,7 @@
 | 03/11/2026 | 1.3 | RF-01 e nova RN-11: a senha criada pelo síndico é provisória e o usuário a troca no primeiro acesso. | Henrique de Almeida Marangoni Inacio |
 | 17/11/2026 | 1.4 | Referências atualizadas (Visão v4.2, História de Usuário v4.4) e nota do RF-18 e do RI-10: a duração máxima é propriedade da API, ajustada na configuração e sem caso de uso. | Henrique de Almeida Marangoni Inacio |
 | 23/11/2026 | 1.5 | RF-14 e nova RN-13: o apartamento de morador com sessões não pode ser trocado nem retirado (issue #72). RN-12, já citada na História de Usuário, passa a constar da tabela. Referências atualizadas (Visão v4.3, História de Usuário v4.5). | Henrique de Almeida Marangoni Inacio |
+| 28/11/2026 | 1.6 | Referências atualizadas (Visão v4.4, História de Usuário v4.6). Sem mudança nos requisitos. | Henrique de Almeida Marangoni Inacio |
 
 ## 1. Introdução
 
@@ -31,8 +32,8 @@ completa dos riscos.
 
 | Documento | Origem |
 |---|---|
-| CARREGAJA - Visão (v4.3) | 1.Requisitos/ |
-| CARREGAJA - História de Usuário (v4.5) | 1.Requisitos/Casos de Uso/ |
+| CARREGAJA - Visão (v4.4) | 1.Requisitos/ |
+| CARREGAJA - História de Usuário (v4.6) | 1.Requisitos/Casos de Uso/ |
 | CARREGAJA - Modelos de Análise e Design | 2.Analise e Design/ |
 | Guia - Requisitos de Sistema de Software (FURPS+) | SpinOff / Guidelines |
 | Template - Documento de Requisitos | 1.Requisitos/ |

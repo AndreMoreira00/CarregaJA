@@ -1,6 +1,6 @@
 # Documento de Arquitetura
 
-**Versão 1.6**
+**Versão 1.7**
 
 **CARREGAJA - Sistema de Controle e Rateio de Recarga de Veículos Elétricos em Condomínio**
 
@@ -15,6 +15,7 @@
 | 17/11/2026 | 1.4 | Telas em HTML, CSS e JavaScript simples, servidas pela própria API: saem o JSF, o PrimeFaces e o Tomcat 9, e o sistema passa a ser um projeto só (seções 2, 3, 5, 6 e 8). Os 12 casos de uso implementados. Pacotes por caso de uso dentro de cada camada. Resultado dos testes atualizado (seção 7). | Henrique de Almeida Marangoni Inacio |
 | 23/11/2026 | 1.5 | Referências aos demais documentos atualizadas (Visão v4.3, Documento de Requisitos v1.5, História de Usuário v4.5, Guia de Implementação v1.6). Sem mudança na arquitetura. | Henrique de Almeida Marangoni Inacio |
 | 23/11/2026 | 1.6 | Nuvem escolhida: Render com Supabase (seções 3, 6, 8 e 9). Restrição de mês único no fechamento e tokens invalidados pela troca de senha (seção 9). | Henrique de Almeida Marangoni Inacio |
+| 28/11/2026 | 1.7 | Referências atualizadas (Visão v4.4, Documento de Requisitos v1.6, História de Usuário v4.6, Guia de Implementação v1.7) e resultado dos testes na v-4.0.0 (seção 7). No Modelo de Arquitetura, `Usuario` e `TokenService` ganharam o campo e os métodos da troca de senha (issue #81). | Henrique de Almeida Marangoni Inacio |
 
 ## 1. Introdução
 
@@ -48,11 +49,11 @@ do back-end (seção 3.2).
 
 | Documento | Origem |
 |---|---|
-| CARREGAJA - Visão (v4.3) | 1.Requisitos/ |
-| CARREGAJA - Documento de Requisitos (v1.5) | 1.Requisitos/ |
-| CARREGAJA - História de Usuário (v4.5) | 1.Requisitos/Casos de Uso/ |
+| CARREGAJA - Visão (v4.4) | 1.Requisitos/ |
+| CARREGAJA - Documento de Requisitos (v1.6) | 1.Requisitos/ |
+| CARREGAJA - História de Usuário (v4.6) | 1.Requisitos/Casos de Uso/ |
 | CARREGAJA - Modelos de Análise e Design | 2.Analise e Design/ |
-| CARREGAJA - Guia de Implementação (v1.6) | 3.Implementacao/ |
+| CARREGAJA - Guia de Implementação (v1.7) | 3.Implementacao/ |
 | Código fonte (submódulo `CarregaJA_Implementacao`) | 3.Implementacao/ |
 
 ## 2. Visão Geral da Arquitetura
@@ -228,7 +229,7 @@ pacote é o mesmo. O passo a passo e a simulação feita com a imagem e um Postg
 O UC05 foi implementado e testado em 25/10/2026, quando as telas ainda eram JSF; as telas foram
 refeitas em HTML em 16/11/2026, e os mesmos testes de aceitação valem para elas.
 
-**Testes de unidade** (`mvn test` em `carregaja-api`), sem banco. Em 17/11/2026: **277 testes, todos
+**Testes de unidade** (`mvn test` em `carregaja-api`), sem banco. Em 28/11/2026, na v-4.0.0: **287 testes, todos
 aprovados**, dos 12 casos de uso. Para o UC05:
 
 | Classe | O que verifica |
