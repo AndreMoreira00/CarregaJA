@@ -2,7 +2,7 @@
 
 **CARREGAJA — Sistema de Controle e Rateio de Recarga de Veículos Elétricos em Condomínio**
 
-Versão 4.5
+Versão 4.6
 
 ## Dados usados nos testes de aceitação
 
@@ -52,12 +52,17 @@ consumir seja registrado no meu apartamento**.
 | 05 | Primeiro acesso com senha provisória | Credenciais recém-criadas pelo síndico | Acesso só à troca de senha; qualquer outra função é negada |
 | 06 | Troca de senha válida | Senha atual correta e nova senha de 8 a 72 caracteres | Senha trocada e acesso liberado |
 | 07 | Senha atual incorreta na troca | Senha atual errada | Recusado; a senha não muda |
+| 08 | Troca de senha encerra os acessos já abertos | Morador entra em dois aparelhos e troca a senha em um deles | O outro aparelho perde o acesso; o login com a senha nova funciona |
 
 **Tem protótipo?** Não.
 
-**Situação da implementação (17/11/2026)**
+**Situação da implementação (28/11/2026)**
 
 Login por e-mail e senha na `carregaja-api`, que devolve um token assinado (JWT); as telas (`autenticarusuario/login.html` e `trocar-senha.html`, servidas pela própria API) guardam o token na sessão do navegador. Os testes 05 a 07 foram acrescentados na versão 4.3: a história de cadastro (HU-09) pede credenciais criadas pelo síndico, e sem a troca ele conheceria a senha de todos os moradores (RN-11). O primeiro usuário é o síndico, que vem da configuração; os demais são cadastrados por ele (UC09).
+
+O teste 08 foi acrescentado na versão 4.6. O ciclo 1 do Roteiro de Teste (UC01, cenário 08) mostrou que o token antigo continuava valendo por até 12 h depois da troca de senha (issue #81). O usuário passou a guardar a hora da troca, e o token emitido antes dela é recusado (PR #44 do código). No ciclo 2, o cenário ficou conforme o esperado.
+
+`mvn test` em `carregaja-api`: 287 testes, sem falha (v-4.0.0, 28/11/2026).
 
 | Nr. | Situação | Evidência |
 |---|---|---|
@@ -68,6 +73,7 @@ Login por e-mail e senha na `carregaja-api`, que devolve um token assinado (JWT)
 | 05 | Atendido | `AutenticacaoControllerTest.senhaProvisoriaSoPermiteATroca` |
 | 06 | Atendido | `AutenticacaoServiceTest.trocarSenhaGravaANovaELiberaOAcesso` |
 | 07 | Atendido | `AutenticacaoServiceTest.senhaAtualIncorretaNaoTroca` |
+| 08 | Atendido: quem nunca trocou a senha segue com o token válido | `AutenticacaoServiceTest.trocarSenhaInvalidaOTokenAntigoEOLoginNovoVale`, `quemNuncaTrocouASenhaTemOTokenValido`, `AutenticacaoControllerTest.tokenEmitidoAntesDaTrocaDeSenhaDevolve401`, `tokenEmitidoDepoisDaTrocaDeSenhaVale`; Roteiro de Teste, UC01 cenário 08, ciclo 2 |
 
 ---
 
@@ -105,7 +111,7 @@ ocupadas**, de modo que **eu decida se desço agora ou mais tarde, em vez de des
 
 O UC02 foi implementado na API (`GET /painel`), com a tela `consultarpainelvagas/painel.html`. O estado da vaga não é gravado: deriva da sessão aberta e do horário da consulta, pela mesma regra da sessão (RN-05). Só quem tem o perfil de síndico recebe o apartamento e o nome de quem ocupa a vaga (RF-03). A vaga desativada e sem sessão fica fora do painel, porque não aceita recarga. Sem vaga livre, a liberação mais próxima considera só as vagas ainda dentro do previsto. Os testes 03 e 04 dependem do relógio e foram conferidos nos testes de unidade; os demais também foram conferidos com a API no ar e o MySQL, pelas requisições da coleção do Postman.
 
-`mvn test` em `carregaja-api`: 277 testes, sem falha (17/11/2026).
+`mvn test` em `carregaja-api`: 287 testes, sem falha (v-4.0.0, 28/11/2026).
 
 | Nr. | Situação | Evidência |
 |---|---|---|
@@ -166,7 +172,7 @@ com sessão em andamento.
 
 **Tem protótipo?** Não.
 
-**Situação da implementação (17/11/2026)**
+**Situação da implementação (28/11/2026)**
 
 O UC03 foi implementado na API, com a tela `mantersessaorecarga/recarga.html`: `POST /sessoes` inicia, `GET /sessoes/minha` mostra a sessão aberta e
 `POST /sessoes/minha/encerrar` encerra, apurando a energia pelo UC04. A potência efetiva, a energia a repor, a previsão e a
@@ -176,7 +182,11 @@ mesma sessão) só aparecem com o banco: foram conferidas com a API no ar e o My
 vencedor. Essa conferência achou um defeito que os testes de unidade não mostravam: o morador e o síndico encerrando ao mesmo
 tempo apuravam a sessão duas vezes. A sessão passou a ser lida já com a trava.
 
-`mvn test` em `carregaja-api`: 277 testes, sem falha (17/11/2026).
+No teste 05, a API já recusava a recarga sem veículo, mas o ciclo 1 do Roteiro de Teste (UC03, cenário 05) mostrou que a
+tela só exibia a recusa, sem levar ao cadastro (issue #84). A tela passou a oferecer o link para o cadastro do veículo (PR #46
+do código), e o cenário ficou conforme o esperado no ciclo 2.
+
+`mvn test` em `carregaja-api`: 287 testes, sem falha (v-4.0.0, 28/11/2026).
 
 | Nr. | Situação | Evidência |
 |---|---|---|
@@ -184,7 +194,7 @@ tempo apuravam a sessão duas vezes. A sessão passou a ser lida já com a trava
 | 02 | Atendido: a recusa fica gravada para o UC12 | `SessaoRecargaServiceTest.vagaOcupadaERecusadaComAPrevisaoEARecusaFicaRegistrada`, `SessaoRecargaControllerTest.vagaOcupadaDevolve409ComAMensagem` |
 | 03 | Atendido | Conferido com o MySQL: dois moradores iniciando na G-02 ao mesmo tempo, 10 rodadas, sempre um 201 e um 409 |
 | 04 | Atendido | `SessaoRecargaServiceTest.vagaDesativadaERecusadaSemContarComoDemanda` |
-| 05 | Atendido | `SessaoRecargaServiceTest.moradorSemVeiculoEEncaminhadoAoCadastro` |
+| 05 | Atendido: a tela oferece o link para o cadastro do veículo | `SessaoRecargaServiceTest.moradorSemVeiculoEEncaminhadoAoCadastro`; Roteiro de Teste, UC03 cenário 05, ciclo 2 |
 | 06 | Atendido | `SessaoRecargaServiceTest.moradorComSessaoAbertaERecusado` |
 | 07 | Atendido: a sessão continua aberta | `SessaoRecargaServiceTest.sessaoAbertaAlemDaDuracaoMaximaApareceExcedida`, `ApuracaoEnergiaServiceTest.aoAtingirADuracaoMaximaFicaExcedidaEAberta` |
 | 08 | Atendido | `ApuracaoEnergiaServiceTest.veiculoLimitaAPotencia` |
@@ -235,7 +245,7 @@ O UC04 não tem rota própria: é o `ApuracaoEnergiaService`, chamado no encerra
 as regras RN-01 a RN-05 ficam nele, sem banco nem tela, testadas isoladamente (RI-08). A apuração usa só o que a sessão gravou
 no início e conta minutos inteiros.
 
-`mvn test` em `carregaja-api`: 277 testes, sem falha (17/11/2026).
+`mvn test` em `carregaja-api`: 287 testes, sem falha (v-4.0.0, 28/11/2026).
 
 | Nr. | Situação | Evidência |
 |---|---|---|
@@ -279,7 +289,7 @@ declarar as características a cada recarga e as previsões saiam corretas**.
 
 O UC05 foi implementado para testar a arquitetura e, com o UC01, passou a ser do morador: cada um cadastra, consulta e altera só o próprio veículo; o síndico consulta todos, para conferi-los (RI-01). Não há exclusão (RF-10). A tela é `manterveiculo/veiculo.html`.
 
-`mvn test` em `carregaja-api`: 277 testes, sem falha (17/11/2026).
+`mvn test` em `carregaja-api`: 287 testes, sem falha (v-4.0.0, 28/11/2026).
 
 | Nr. | Situação | Evidência |
 |---|---|---|
@@ -322,7 +332,7 @@ quanto será lançado na minha cota antes de recebê-la**.
 
 O UC06 foi implementado na API (`GET /consumos/meu`), com a tela `consultarconsumo/consumo.html`. O apartamento é o do morador logado, e o total soma o valor gravado em cada sessão (RN-04), com o mesmo cálculo do UC11. Os casos foram conferidos nos testes de unidade.
 
-`mvn test` em `carregaja-api`: 277 testes, sem falha (17/11/2026).
+`mvn test` em `carregaja-api`: 287 testes, sem falha (v-4.0.0, 28/11/2026).
 
 | Nr. | Situação | Evidência |
 |---|---|---|
@@ -365,7 +375,7 @@ modo que **o sistema calcule previsões corretas e o painel reflita a garagem re
 
 O UC07 foi implementado na API (rotas em `/vagas`), com a tela `mantervagas/vagas.html`: o síndico cadastra, altera, desativa, reativa e remove vagas, e o código é único sem diferenciar maiúsculas. A recusa de nova sessão na vaga desativada (teste 04) e a de remoção da vaga com sessões (teste 05) dependem da sessão de recarga (UC03): foram conferidas sobre o código que já tem a sessão, o mesmo do UC02. Os testes também foram conferidos com a API no ar e o MySQL, pelas requisições da coleção do Postman.
 
-`mvn test` em `carregaja-api`: 277 testes, sem falha (17/11/2026).
+`mvn test` em `carregaja-api`: 287 testes, sem falha (v-4.0.0, 28/11/2026).
 
 | Nr. | Situação | Evidência |
 |---|---|---|
@@ -414,7 +424,7 @@ data e hora do cadastro, gravada com o responsável, e vai até a próxima (RN-1
 fixa a tarifa do início (RN-04), e o fechamento grava o valor de cada apartamento, então uma tarifa nova não muda o que já foi
 apurado. Os testes 04 a 06, que dependiam da sessão e do fechamento, foram conferidos também com a API no ar e o MySQL.
 
-`mvn test` em `carregaja-api`: 277 testes, sem falha (17/11/2026).
+`mvn test` em `carregaja-api`: 287 testes, sem falha (v-4.0.0, 28/11/2026).
 
 | Nr. | Situação | Evidência |
 |---|---|---|
@@ -468,7 +478,7 @@ O teste 06 foi acrescentado na versão 4.5 (issue #72): o consumo, o rateio e o 
 morador, e trocar o apartamento de quem já tem sessões levava as sessões passadas junto. Quem tem sessões ou tentativas de
 vaga registradas mantém o apartamento; os outros dados continuam podendo ser alterados.
 
-`mvn test` em `carregaja-api`: 281 testes, sem falha (23/11/2026).
+`mvn test` em `carregaja-api`: 287 testes, sem falha (v-4.0.0, 28/11/2026).
 
 | Nr. | Situação | Evidência |
 |---|---|---|
@@ -522,7 +532,7 @@ fim dela (RF-15). A pré-condição virou regra: a API recusa o encerramento adm
 a recarga ainda pode estar acontecendo, e aí só o morador encerra (RN-07). O sistema não sabe se o veículo saiu da vaga (RE-05),
 então a confirmação na garagem continua sendo do síndico. Os testes foram conferidos também com a API no ar e o MySQL.
 
-`mvn test` em `carregaja-api`: 277 testes, sem falha (17/11/2026).
+`mvn test` em `carregaja-api`: 287 testes, sem falha (v-4.0.0, 28/11/2026).
 
 | Nr. | Situação | Evidência |
 |---|---|---|
@@ -560,14 +570,17 @@ possa repassar à administradora os valores a lançar em cada cota condominial**
 | 04 | Período fechado não aceita alteração | Registrar sessão em setembro após o fechamento | Recusado |
 | 05 | Exportação do resultado | Após o caso 01 | Resultado exportável para repasse à administradora |
 | 06 | Total geral para conferência | Após o caso 01 | 157,0 kWh apresentado como total do condomínio |
+| 07 | Dois fechamentos ao mesmo tempo | Dois pedidos de fechamento de setembro no mesmo instante | Um é aceito e o outro recusado ("Este mês já foi fechado."); fica um só fechamento |
 
 **Tem protótipo?** Não.
 
-**Situação da implementação (17/11/2026)**
+**Situação da implementação (28/11/2026)**
 
 O UC11 foi implementado na API (`POST /fechamentos` e `GET /fechamentos/{id}`), com a tela `fecharmes/fechamento.html`, que mostra o rateio por apartamento e exporta o CSV. O fechamento grava o `FechamentoMensal` e um `ItemRateio` por apartamento, e registra o síndico e o horário. Os casos foram conferidos nos testes de unidade e, com a API no ar e o MySQL, pelas requisições da coleção do Postman.
 
-`mvn test` em `carregaja-api`: 277 testes, sem falha (17/11/2026).
+O teste 07 foi acrescentado na versão 4.6. O ciclo 1 do Roteiro de Teste (UC11, cenário 07) mostrou que dois pedidos simultâneos passavam juntos pela verificação e gravavam dois rateios do mesmo mês (issue #82). O banco passou a aceitar um só fechamento por mês e ano, e o segundo pedido recebe a recusa (PR #45 do código). No ciclo 2, o cenário ficou conforme o esperado.
+
+`mvn test` em `carregaja-api`: 287 testes, sem falha (v-4.0.0, 28/11/2026).
 
 | Nr. | Situação | Evidência |
 |---|---|---|
@@ -577,6 +590,7 @@ O UC11 foi implementado na API (`POST /fechamentos` e `GET /fechamentos/{id}`), 
 | 04 | Atendido: só fecha mês que já terminou, e a sessão sempre começa no horário atual | `FechamentoMensalServiceTest.mesQueAindaNaoTerminouERecusado` |
 | 05 | Atendido: o resultado sai no `GET /fechamentos/{id}` e `fechamento.html` o mostra e exporta em CSV | `FechamentoMensalControllerTest.buscarFechamentoDevolveOsItens` |
 | 06 | Atendido | `FechamentoMensalServiceTest.fecharSetembroGravaResponsavelHorarioETotalGeral` |
+| 07 | Atendido: a recusa vem do banco, que aceita um só fechamento por mês | `FechamentoMensalServiceTest.fechamentoSimultaneoDoMesmoMesERecusadoPeloBanco`; Roteiro de Teste, UC11 cenário 07, ciclo 2 (10 rodadas com o banco) |
 
 ---
 
@@ -617,7 +631,7 @@ apartamento e as recusas por vaga e por faixa horária. O período vai até o mo
 dias que ainda não aconteceram. O consumo é o das sessões encerradas no período, como no fechamento do mês. As consultas ao
 banco, que só tinham sido conferidas sem ele, foram conferidas com a API no ar e o MySQL, já com sessões encerradas.
 
-`mvn test` em `carregaja-api`: 277 testes, sem falha (17/11/2026).
+`mvn test` em `carregaja-api`: 287 testes, sem falha (v-4.0.0, 28/11/2026).
 
 | Nr. | Situação | Evidência |
 |---|---|---|

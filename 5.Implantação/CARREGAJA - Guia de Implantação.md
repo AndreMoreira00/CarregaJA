@@ -1,6 +1,6 @@
 # Guia de Implantação
 
-**Versão 1.1**
+**Versão 1.2**
 
 **CARREGAJA - Sistema de Controle e Rateio de Recarga de Veículos Elétricos em Condomínio**
 
@@ -10,6 +10,7 @@
 |---|---|---|---|
 | 23/11/2026 | 1.0 | Criação do guia para a implantação da v-4.0.0 na nuvem: API e telas no Render, banco PostgreSQL no Supabase. Roteiro conferido numa simulação local, com a imagem do sistema e um PostgreSQL 16. | Henrique de Almeida Marangoni Inacio |
 | 24/11/2026 | 1.1 | Implantação feita: endereço do sistema, servidor do *Session pooler*, Data API desligada e plano Free escolhido no formulário (seções 4.2, 4.3 e 4.10); situação do cronograma (seção 2.2). | Henrique de Almeida Marangoni Inacio |
+| 28/11/2026 | 1.2 | Referências atualizadas (Documento de Arquitetura v1.7, Guia de Implementação v1.7). Sem mudança no roteiro. | Henrique de Almeida Marangoni Inacio |
 
 ## 1. Introdução
 
@@ -46,8 +47,8 @@ inicial (seção 4.6).
 
 | Documento | Origem |
 |---|---|
-| CARREGAJA - Documento de Arquitetura (v1.6), seção 6 e Modelo de Implantação | 2.Analise e Design/ |
-| CARREGAJA - Guia de Implementação (v1.6) | 3.Implementacao/ |
+| CARREGAJA - Documento de Arquitetura (v1.7), seção 6 e Modelo de Implantação | 2.Analise e Design/ |
+| CARREGAJA - Guia de Implementação (v1.7) | 3.Implementacao/ |
 | CARREGAJA - Roteiro de Teste e Massa de Teste | 4.Teste/ |
 | CARREGAJA - Manual do Usuário | 5.Implantação/ |
 | README e `Dockerfile` do código fonte | 3.Implementacao/CarregaJA_Implementacao/ |
